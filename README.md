@@ -1,5 +1,7 @@
 # Jeff
 
+<p align="center"><img src="https://my-website-1p4.pages.dev/projects/jeff/jeff-top.png" alt="Jeff" width="720"></p>
+
 Small voice-controlled ground robot. A Jetson Orin Nano does perception and decisions; an Arduino runs the wheels, servos and a hardware safety stop. Everything runs on-device: no cloud API.
 
 Status: working prototype. Solo build covering hardware, firmware and software.
