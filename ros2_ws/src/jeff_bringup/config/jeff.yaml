@@ -1,0 +1,58 @@
+# Jeff parameters. Write floats with a decimal point (0.0, not 0): ROS 2
+# rejects an integer for a parameter that was declared as a float.
+
+arduino_bridge:
+  ros__parameters:
+    port: /dev/ttyACM0
+    baud: 115200
+    # MEASURE THIS: distance between the middle of the two wheels, in meters.
+    wheel_base: 0.15
+    # From the old firmware: 2200 ticks per wheel turned the robot 180 degrees.
+    # ticks_per_meter is derived from these two unless you set it directly
+    # after the "drive 1 m" calibration (see README).
+    ticks_per_180_spin: 2200.0
+    ticks_per_meter: 0.0
+    max_wheel_tps: 4000.0
+    firmware_safety_cm: 12        # last-resort stop inside the Arduino
+    publish_tf: true
+
+safety:
+  ros__parameters:
+    max_linear: 0.20              # m/s
+    max_angular: 1.5              # rad/s
+    max_linear_accel: 0.4
+    max_angular_accel: 4.0
+    stop_distance: 0.15           # m
+    slow_distance: 0.45           # m
+    cmd_timeout: 0.5
+    range_timeout: 0.5
+    pan_tolerance_deg: 20.0
+
+behavior:
+  ros__parameters:
+    cruise_speed: 0.15
+    turn_speed: 1.2
+    min_turn_speed: 0.4           # raise this if turns stall at the end
+    turn_kp: 2.5
+    camera_hfov_deg: 62.0         # check your camera's datasheet
+    goto_kp: 1.8
+    arrive_size: 0.45
+    arrive_range: 0.30
+    explore_turn_distance: 0.35
+    explore_clear: 0.60
+    explore_max_time: 600.0
+    open_vocabulary: false        # true when detector.model is a YOLO-World / YOLOE model
+
+detector:
+  ros__parameters:
+    camera_index: 0
+    width: 640
+    height: 480
+    fps: 15.0
+    model: yolo11n.pt             # or e.g. yolov8s-worldv2.pt for open vocabulary
+    imgsz: 320
+    confidence: 0.4
+    device: cuda:0
+    track: true
+    show_window: false
+    disable_cudnn: true

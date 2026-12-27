@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+build/
+install/
+log/
+# model weights: downloaded at runtime, not tracked
+*.pt
+*.onnx
+*.onnx.json
+_scratch/

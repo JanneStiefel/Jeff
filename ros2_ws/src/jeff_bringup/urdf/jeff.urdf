@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+  Jeff's frames. Dimensions are placeholders: measure the real robot and
+  update the origins, especially pan_joint (where the head sits) and the
+  wheel_base in config/jeff.yaml. base_link is the point between the wheels.
+-->
+<robot name="jeff">
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry><box size="0.22 0.16 0.08"/></geometry>
+    </visual>
+  </link>
+
+  <link name="pan_link"/>
+  <joint name="pan_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="pan_link"/>
+    <origin xyz="0.08 0 0.12"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1" velocity="3"/>
+  </joint>
+
+  <link name="ultrasonic_link"/>
+  <joint name="ultrasonic_joint" type="fixed">
+    <parent link="pan_link"/>
+    <child link="ultrasonic_link"/>
+    <origin xyz="0.03 0 0"/>
+  </joint>
+
+  <link name="tilt_link"/>
+  <joint name="tilt_joint" type="revolute">
+    <parent link="pan_link"/>
+    <child link="tilt_link"/>
+    <origin xyz="0.02 0 0.03"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1" velocity="3"/>
+  </joint>
+
+  <link name="camera_link"/>
+  <joint name="camera_joint" type="fixed">
+    <parent link="tilt_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.02 0 0"/>
+  </joint>
+</robot>
